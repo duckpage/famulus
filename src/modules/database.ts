@@ -121,19 +121,6 @@ export class DatabaseModule extends BaseModule {
       );
       
       CREATE INDEX IF NOT EXISTS idx_tasks_status ON agent_tasks(status);
-      
-      CREATE TABLE IF NOT EXISTS actions (
-        id SERIAL PRIMARY KEY,
-        name TEXT NOT NULL,
-        trigger_type TEXT NOT NULL,
-        trigger_conf JSONB NOT NULL DEFAULT '{}',
-        prompt TEXT NOT NULL DEFAULT '',
-        callback_type TEXT NOT NULL DEFAULT 'note',
-        callback_conf JSONB NOT NULL DEFAULT '{}',
-        active BOOLEAN NOT NULL DEFAULT true,
-        created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
-        updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
-      );
     `;
     
     await this.query(sql);
@@ -353,77 +340,9 @@ export class DatabaseModule extends BaseModule {
     return result.rowCount;
   }
 
-  // Actions operations
-  async getActions(
-    triggerType?: string, 
-    activeOnly: boolean = false
-  ): Promise<Record<string, any>[]> {
-    let sql = `SELECT id, name, trigger_type, trigger_conf, prompt, callback_type, callback_conf, active FROM actions`;
-    const clauses: string[] = [];
-    const params: any[] = [];
-    
-    if (triggerType) {
-      params.push(triggerType);
-      clauses.push(`trigger_type = $${params.length}`);
-    }
-    
-    if (activeOnly) {
-      params.push(true);
-      clauses.push(`active = $${params.length}`);
-    }
-    
-    if (clauses.length > 0) {
-      sql += ` WHERE ${clauses.join(' AND ')}`;
-    }
-    
-    sql += ` ORDER BY id`;
-    const result = await this.query(sql, params);
-    
-    return result.rows.map((r: any) => ({
-      id: r.id,
-      name: r.name,
-      triggerType: r.trigger_type,
-      triggerConf: r.trigger_conf,
-      prompt: r.prompt,
-      callbackType: r.callback_type,
-      callbackConf: r.callback_conf,
-      active: r.active
-    }));
-  }
-
-  async getAction(actionId: number): Promise<Record<string, any> | null> {
-    const actions = await this.getActions();
-    return actions.find(a => a.id === actionId) || null;
-  }
-
-  async saveAction(
-    name: string,
-    triggerType: string,
-    prompt: string,
-    callbackType: string = 'note',
-    triggerConf: Record<string, any> = {},
-    callbackConf: Record<string, any> = {},
-    active: boolean = true,
-    actionId?: number
-  ): Promise<number> {
-    if (actionId) {
-      await this.query(`
-        UPDATE actions SET name=$1, trigger_type=$2, prompt=$3,
-        callback_type=$4, trigger_conf=$5, callback_conf=$6, active=$7,
-        updated_at=NOW() WHERE id=$8
-      `, [name, triggerType, prompt, callbackType, triggerConf, callbackConf, active, actionId]);
-      return actionId;
-    } else {
-      const result = await this.query(`
-        INSERT INTO actions (name, trigger_type, prompt, callback_type, trigger_conf, callback_conf, active)
-        VALUES ($1, $2, $3, $4, $5, $6, $7) RETURNING id
-      `, [name, triggerType, prompt, callbackType, triggerConf, callbackConf, active]);
-      return result.rows[0].id;
-    }
-  }
-
-  async deleteAction(actionId: number): Promise<void> {
-    await this.query(`DELETE FROM actions WHERE id=$1`, [actionId]);
+  /** @deprecated The Actions page was removed (it never ran anything): always empty, kept for modules built before. */
+  async getActions(_triggerType?: string, _activeOnly: boolean = false): Promise<Record<string, any>[]> {
+    return [];
   }
 }
 
