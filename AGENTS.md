@@ -63,6 +63,7 @@ GitHub's defaults (`bug`, `enhancement`, `question`, …) go **on top of** an ar
 ## Repository layout
 
 ```
+test/            tests, run against the built dist/ (npm test)
 src/             TypeScript sources: agent core, module loader, CLI, Web UI
 src/setup/       scripts the container runs at start (Pi profile, branding)
 tools/           CLI tools the agent runs (PDF, OCR, Word, Excel); modules add theirs at start
@@ -99,7 +100,9 @@ about one, it belongs in a module or in a generic extension point.
 
 ## Build and checks
 
-- `npm ci && npm run build` must pass (TypeScript strict).
+- `npm ci && npm run build` must pass (TypeScript strict), and `npm test`: a change in behaviour comes with its
+  test in `test/` (Node's test runner, against the built `dist/`). CI runs both, and the smoke test, on every pull
+  request.
 - Smoke test: `node dist/index.js run -c config/config.example.yaml` starts and `/health` answers 200.
 - Image: `podman build --format docker -f deploy/Containerfile -t famulus .`
   (`--format docker` keeps the `HEALTHCHECK`).

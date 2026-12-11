@@ -8,7 +8,7 @@ The workflow — **issue → branch → verify → PR**, with commits **without 
 
 ## Rules for changes
 
-- TypeScript strict, Node 22. `npm run build` must pass.
+- TypeScript strict, Node 22. `npm run build` and `npm test` must pass; a change in behaviour comes with its test.
 - Comments are one line and say why.
 - Nothing phones home: no telemetry, update checks or downloads at runtime (see AGENTS.md, *Local by design*).
 - Never commit secrets, hostnames or customer data — not in code, examples, skills or tests.
