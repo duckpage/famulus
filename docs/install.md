@@ -15,8 +15,7 @@ podman run -d --name my-agent -p 127.0.0.1:3000:3000 \
 ```
 
 `npm run image` builds the project's image `FROM` the core image, `ghcr.io/duckpage/famulus` at the version of
-the core the project was created with (`FAMULUS_IMAGE` in the project's `Containerfile`). Until the packages and
-the image are published, build them from source.
+the core the project was created with (`FAMULUS_IMAGE` in the project's `Containerfile`).
 
 ## From source
 
@@ -46,7 +45,7 @@ the published `ghcr.io/duckpage/famulus` at the core's version.
 
 `--modules-from` is the directory that holds the module checkouts: a folder per module named after its repository
 (`famulus-email`) or its short name (`email`). `npm install --no-save ../famulus` builds the modules against your
-core checkout while the core is not on npm.
+core checkout instead of the core on npm.
 
 ## First start
 

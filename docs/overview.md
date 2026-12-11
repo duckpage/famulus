@@ -51,9 +51,3 @@ When the local model is stuck, it can ask a cloud model how to reason about the 
 | [`@duckpage/famulus-chat`](https://github.com/duckpage/famulus-chat) | chat with the owner on Telegram or Nextcloud Talk: notifications, commands, cloud consultations |
 
 A module stays off until its config section is filled in. To write your own, see [Writing a module](modules.md).
-
-## Status
-
-Version 0.1: the email assistant runs in production at DuckPage. Known gaps, tracked as issues: the Web UI and some
-code comments are still partly in Italian; the *Actions* page of the Web UI still assumes one kind of business system;
-the knowledge base; automated tests; the packages are not on npm yet. Each module lists its own gaps.
