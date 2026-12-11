@@ -10,3 +10,4 @@ piweb-plugins/branding/branding.js
 .vscode/
 .idea/
 .DS_Store
+.test-build/

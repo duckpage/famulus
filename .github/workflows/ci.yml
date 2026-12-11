@@ -1,0 +1,32 @@
+# On every pull request and on main: build, tests, and the smoke test AGENTS.md asks for.
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci
+      - run: npm run build
+      - run: npm test
+      - name: Smoke test, /health answers 200
+        run: |
+          export DATA_DIR="$RUNNER_TEMP/data" PI_CODING_AGENT_DIR="$RUNNER_TEMP/pi"
+          node dist/index.js run -c config/config.example.yaml -p 3000 > "$RUNNER_TEMP/run.log" 2>&1 &
+          for i in $(seq 1 30); do
+            if curl -fsS http://127.0.0.1:3000/health > /dev/null; then echo "health ok"; exit 0; fi
+            sleep 2
+          done
+          cat "$RUNNER_TEMP/run.log"
+          exit 1
