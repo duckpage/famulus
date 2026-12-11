@@ -30,13 +30,13 @@ podman run -d --name my-agent -p 127.0.0.1:3000:3000 \
 
 Open `http://localhost:3000`, set the model server, PostgreSQL and the modules in `/config`, and restart.
 
-The packages are not on npm yet: until then, [build from source](docs/install.md#from-source).
+To build the core and the modules yourself, see [from source](docs/install.md#from-source).
 
 ## Documentation
 
 | | |
 |---|---|
-| [Overview](docs/overview.md) | why it exists, how it works, the modules, the status |
+| [Overview](docs/overview.md) | why it exists, how it works, the modules |
 | [Install](docs/install.md) | npm, from source, first start, several agents, systemd |
 | [Malleus](docs/malleus.md) | using it with Malleus or another OpenAI-compatible server |
 | [Projects](docs/projects.md) | your agent as a project, and the `famulus` CLI |

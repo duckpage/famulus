@@ -57,9 +57,9 @@ chat:
 export interface InitOptions {
   /** Official module short names (odoo, email, chat) or package names. */
   modules: string[];
-  /** Checkout of the modules repository: official modules are packed into vendor/ (until they are on npm). */
+  /** Checkout of the modules repository: official modules are packed into vendor/ instead of coming from npm. */
   modulesFrom?: string;
-  /** Checkout of the core: packed into vendor/ (until it is on npm). */
+  /** Checkout of the core: packed into vendor/ instead of coming from npm. */
   coreFrom?: string;
   install: boolean;
 }
@@ -317,7 +317,7 @@ A [Famulus](https://github.com/duckpage/famulus) agent.
 | \`skills/\` | skills for the agent (\`npx famulus new skill <name>\`) |
 | \`views/\`, \`static/\` | Web UI templates and assets (\`/static/modules/project/...\`) |
 | \`branding.yaml\` | name, logo and colours of the Web UI |
-| \`vendor/\` | packed modules not on npm |
+| \`vendor/\` | local checkouts packed by \`--core-from\` and \`--modules-from\` |
 
 Modules: ${modules.length ? modules.map((m) => `\`${m}\``).join(', ') : 'none yet'}.
 
