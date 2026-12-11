@@ -3,23 +3,20 @@
 A GitHub release publishes the core: the workflow [.github/workflows/release.yml](../.github/workflows/release.yml)
 runs when a release is **published**, and
 
-1. checks that the tag is the version in `package.json` (`v0.2.0` or `0.2.0` for `"version": "0.2.0"`);
-2. builds and publishes **`@duckpage/famulus`** to npm, with provenance;
+1. takes the version from the tag (`v0.2.0` → `0.2.0`; `v0.2.0-rc.1` for a pre-release) and writes it into
+   `package.json` for the build: nothing has to change on `main` before a release;
+2. builds, tests and publishes **`@duckpage/famulus`** to npm, with provenance (retried if the provenance log fails);
 3. builds and pushes the image **`ghcr.io/duckpage/famulus:<version>`**, and `:latest`.
 
 A release marked *pre-release* publishes to the npm tag `next` and does not move `:latest`.
 
 ## Releasing
 
-```sh
-npm version 0.2.0 --no-git-tag-version   # or edit package.json
-git commit -s -am "Release 0.2.0"        # through a pull request, as always
-```
+On GitHub, *Releases → Draft a new release*: a new tag `v0.2.0` on `main`, the title `v0.2.0`, the notes, *Publish
+release*. The version in `package.json` on `main` is not used by the release and does not need to follow it.
 
-Once the pull request is merged, create the release on GitHub with the tag `v0.2.0` on `main`, and publish it.
-
-The modules are released from their own repositories, after the core they need is on npm: each has the same
-workflow for its package.
+The modules are released from their own repositories the same way. A module built against a new core waits until
+that core is served by npm: a few minutes after its release.
 
 ## One-time setup
 
