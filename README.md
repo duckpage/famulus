@@ -2,6 +2,12 @@
 
 ![Famulus, forged to serve local AI](https://raw.githubusercontent.com/duckpage/duckpage-brand/refs/heads/main/brands/famulus/logo/svg/cover/cover-dark.svg)
 
+<div align="center">
+
+[📦 npm](https://www.npmjs.com/package/@duckpage/famulus) / [🔨 Malleus](https://github.com/duckpage/malleus) / [🌐 duckpage.dev](https://www.duckpage.dev)
+
+</div>
+
 **Local AI agents, built for Malleus. Your data stays yours.**
 
 Famulus is DuckPage's open-source framework for AI agents that work on your own machines: it takes the work as it
