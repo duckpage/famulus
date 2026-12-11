@@ -1,0 +1,94 @@
+{
+  "name": "@duckpage/famulus",
+  "version": "0.1.0",
+  "description": "Local AI agents, built for Malleus: a small core for agents that work on your machines, extended by modules (email, chat, business systems). Works with any OpenAI-compatible engine.",
+  "license": "Apache-2.0",
+  "author": "DuckPage di Olimpi e Rusu S.n.c.",
+  "homepage": "https://github.com/duckpage/famulus",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/duckpage/famulus.git"
+  },
+  "keywords": [
+    "ai",
+    "agents",
+    "local-ai",
+    "llm",
+    "self-hosted",
+    "malleus",
+    "framework"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "main": "dist/index.js",
+  "bin": {
+    "famulus": "dist/index.js"
+  },
+  "files": [
+    "dist",
+    "tools",
+    "skills",
+    "piweb-plugins",
+    "config/config.example.yaml",
+    "LICENSE",
+    "NOTICE",
+    "TRADEMARKS.md",
+    "THIRD-PARTY-NOTICES.md"
+  ],
+  "scripts": {
+    "build": "rm -rf dist && tsc && npm run copy-assets",
+    "dev": "ts-node src/index.ts run -c config/config.yaml",
+    "dev:webui": "ts-node src/index.ts webui -c config/config.yaml",
+    "start": "node dist/index.js run -c config/config.yaml",
+    "webui": "node dist/index.js webui -c config/config.yaml",
+    "check": "node dist/index.js check -c config/config.yaml",
+    "copy-assets": "rm -rf dist/webui/views dist/webui/static && cp -r src/webui/views dist/webui/views && mkdir -p dist/webui/static && cp -r src/webui/static/. dist/webui/static/ && cp src/webui/branding.yaml dist/webui/branding.yaml && npm run copy-vendor",
+    "image": "podman build --format docker -f deploy/Containerfile -t famulus .",
+    "copy-vendor": "V=dist/webui/static/vendor && mkdir -p $V/bootstrap-icons && cp node_modules/bootstrap/dist/css/bootstrap.min.css node_modules/bootstrap/dist/js/bootstrap.bundle.min.js node_modules/htmx.org/dist/htmx.min.js $V/ && cp -r node_modules/bootstrap-icons/font/bootstrap-icons.min.css node_modules/bootstrap-icons/font/fonts $V/bootstrap-icons/"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^0.120.0",
+    "@earendil-works/pi-ai": "^0.84.3",
+    "@earendil-works/pi-coding-agent": "^0.84.3",
+    "@fastify/cookie": "^10.0.1",
+    "@fastify/formbody": "^9.0.0",
+    "@fastify/http-proxy": "^11.6.2",
+    "@fastify/multipart": "^9.4.0",
+    "@fastify/session": "^11.1.2",
+    "@fastify/static": "^8.3.0",
+    "@fastify/view": "^10.0.2",
+    "bootstrap": "5.3.3",
+    "bootstrap-icons": "1.11.3",
+    "commander": "^15.0.0",
+    "dotenv": "^17.4.2",
+    "fastify": "^5.12.1",
+    "htmx.org": "2.0.3",
+    "js-yaml": "^5.4.0",
+    "nunjucks": "^3.2.4",
+    "pg": "^8.23.0",
+    "typebox": "^1.3.19",
+    "winston": "^3.19.0",
+    "winston-transport": "^2.1.0"
+  },
+  "devDependencies": {
+    "@types/commander": "^2.12.0",
+    "@types/js-yaml": "^4.0.9",
+    "@types/node": "^26.0.0",
+    "@types/nunjucks": "^3.2.6",
+    "@types/pg": "^8.23.1",
+    "@types/ws": "^8.18.1",
+    "ts-node": "^10.9.2",
+    "typescript": "^7.0.2"
+  },
+  "type": "commonjs",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./package.json": "./package.json",
+    "./dist/*": "./dist/*"
+  },
+  "types": "dist/index.d.ts"
+}

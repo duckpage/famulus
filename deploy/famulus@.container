@@ -1,0 +1,28 @@
+# Famulus: one instance = one agent (Podman quadlet, rootless).
+#   cp famulus@.container ~/.config/containers/systemd/
+#   mkdir -p /srv/containers/famulus/sales/{data,projects}
+#   systemctl --user daemon-reload && systemctl --user start famulus@sales
+# Each instance keeps its own config, skills and sessions in /srv/containers/famulus/<instance>/.
+# Pick a different host port per instance (here: an env file per instance sets FAMULUS_PORT).
+
+[Unit]
+Description=Famulus agent %i
+After=network-online.target
+Wants=network-online.target
+
+[Container]
+Image=ghcr.io/duckpage/famulus:latest
+ContainerName=famulus-%i
+Network=famulus.network
+EnvironmentFile=-/srv/containers/famulus/%i/famulus.env
+Volume=/srv/containers/famulus/%i/data:/data:Z
+Volume=/srv/containers/famulus/%i/projects:/projects:Z
+PublishPort=127.0.0.1:${FAMULUS_PORT}:3000
+
+[Service]
+EnvironmentFile=/srv/containers/famulus/%i/famulus.env
+Restart=always
+RestartSec=10
+
+[Install]
+WantedBy=default.target

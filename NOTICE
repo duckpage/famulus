@@ -1,0 +1,10 @@
+Famulus
+Copyright 2026 DuckPage di Olimpi e Rusu S.n.c. and the Famulus contributors
+
+Licensed under the Apache License, Version 2.0. A copy of the license is in LICENSE, and the license
+text is also at http://www.apache.org/licenses/LICENSE-2.0
+
+Third-party components this project redistributes in its container image, with their own licenses
+and copyright holders, are listed in THIRD-PARTY-NOTICES.md.
+
+This project's name and logo are not licensed with the code: see TRADEMARKS.md.

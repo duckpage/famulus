@@ -1,0 +1,77 @@
+# Famulus configuration. In the container it lives at /data/config/config.yaml
+# (seeded from this file on first start). Environment variables override it (see docs/configuration.md).
+
+ai:
+  provider: "pi"
+  # malleus (default: https://github.com/duckpage/malleus) or openai: any OpenAI-compatible
+  # server (llama.cpp, vLLM, Ollama...). With Malleus the Web UI shows the model's status.
+  engine: "malleus"
+  # On save from the Web UI (/config, AI tab) the Pi model catalog (models.json) is updated.
+  openai_base_url: "http://malleus:8090/v1"
+  openai_provider_id: "malleus"   # no "/"
+  openai_model_id: ""             # as listed by the server's /v1/models
+  openai_model_display_name: ""
+  model_name: ""                  # "<openai_provider_id>/<openai_model_id>"
+  api_key: ""                     # only if the server asks for one (or OPENAI_API_KEY)
+  default_system_prompt: |
+    You are an AI agent working for a company. Be accurate, say what you did and
+    ask when something is unclear.
+  language: ""                    # e.g. "Italian"; empty = the language of the request
+  timeout_seconds: 1800
+  # Embeddings (RAG): not used yet.
+  embedding_base_url: ""
+  embedding_model: ""
+  embedding_api_key: ""
+  embedding_dimensions: 1024
+  # Cloud consult (optional): the local model may ask a cloud model how to reason about a hard problem.
+  # Only generic questions leave: a filter and the local model refuse any question with data in it.
+  # Leave model_id empty to keep it off.
+  cloud:
+    provider: "anthropic"        # a pi-ai provider (anthropic, openai, google, openrouter...)
+    model_id: ""
+    base_url: ""                 # set it for any OpenAI-compatible server instead of a built-in provider
+    api_key: ""                  # better: CLOUD_API_KEY
+    max_per_hour: 10
+    max_per_session: 3
+    max_question_chars: 1500
+    auto_escalate: true          # consult on its own when a session stalls or ends with no answer
+    timeout_seconds: 120
+
+log:
+  level: "info"
+
+# State, queue and Web UI users (PostgreSQL). Needed by most modules.
+processing:
+  poll_interval_seconds: 300
+  db_host: "postgres"
+  db_port: 5432
+  db_name: "famulus"
+  db_user: "famulus"
+  db_password: ""      # better: DB_PASSWORD
+
+webui:
+  enabled: true
+  port: 3000
+  host: "0.0.0.0"
+  monitoraggio_url: "/piweb/"   # home page: PI Web, proxied on the same origin
+
+# PI Web, started in the same container: projects and agent sessions.
+piweb:
+  enabled: true
+  url: "http://localhost:8504"
+  port: 8504
+  data_dir: "/data"
+  projects_root: "/projects"
+  api_timeout_ms: 20000
+  session_poll_ms: 5000
+  session_max_wait_ms: 5400000   # stop a session after 90 min without progress (0 = never)
+  bash_timeout_s: 900            # default timeout of the agent's shell commands
+  http_idle_timeout_ms: 1800000  # max wait without bytes from the model (0 = never)
+  provider_timeout_ms: 3600000   # per-request timeout towards the model
+
+# Modules: the project's package.json (famulus.modules) lists what the image contains;
+# more can be listed here (package names or paths). Each module reads its own section
+# below (e.g. mail:, chat:) and stays off while that section is missing.
+# modules: []
+
+# Any other section is available to modules as config.extra.<name>.

@@ -1,0 +1,59 @@
+# Overview
+
+Famulus is DuckPage's open-source framework for AI agents that work on your own machines. It takes work as it
+arrives — an email, a webhook, a message — hands it to an agent with a real workspace (files, attachments,
+tools), and brings the result back where it belongs, while a person can watch every run live and step in.
+
+*Famulus* is Latin for the assistant who does the work for the master, under the master's eye. The master holds
+the hammer: [Malleus](https://github.com/duckpage/malleus) runs the model on your hardware, Famulus puts it to
+work. Any OpenAI-compatible server (llama.cpp, vLLM, Ollama) works too.
+
+## Why it exists
+
+- **Local by design.** The default engine is a local one. The image makes no outbound connection you did not
+  configure: no telemetry, no update checks, no runtime downloads (see [Network](network.md)).
+- **Built for Malleus.** Malleus is the default engine: the Web UI shows whether its model is loaded and reads
+  the model's context window and reasoning switch from it ([Malleus](malleus.md)).
+- **One container, one agent.** Install it in minutes, then run one instance per team or mailbox. Many agents
+  share one engine.
+- **A small core, modules for the rest.** Every integration is a module, and so is whatever makes an agent yours.
+  A project lists the modules it uses — no forks.
+
+## How it works
+
+```
+engine (Malleus, or any OpenAI-compatible server) → agent (pi) → sessions (PI Web)
+                                   ↑
+ Famulus core: agent loop · task queue and locks · PI Web projects · skills · Web UI · CLI
+ modules:      triggers (mailbox, webhooks, chat…) · connectors and tools for the agent · pages and settings
+```
+
+The agent itself is [pi](https://pi.dev); its workspace and sessions are [PI Web](https://pi-web.dev). Famulus is
+the layer between them and the business. With the email module, for example, the full loop is:
+
+1. a mail arrives in the configured IMAP mailbox;
+2. Famulus opens (or reuses) a PI Web project for the sender, with the email, its attachments, an `AGENTS.md`
+   and the skills;
+3. a pi session works on it: it reads PDFs, spreadsheets and scans with the bundled tools, and uses the tools and
+   skills the other modules add;
+4. the reply and its attachments go back by SMTP;
+5. the run stays inspectable in the Web UI, whose home page is the live PI Web view.
+
+When the local model is stuck, it can ask a cloud model how to reason about the problem, without sending any data
+([Cloud consult](cloud-consult.md)).
+
+## Modules
+
+| package | what it adds |
+|---|---|
+| [`@duckpage/famulus-email`](https://github.com/duckpage/famulus-email) | IMAP trigger, SMTP replies, the default email assistant, a base class for your own email handling |
+| [`@duckpage/famulus-odoo`](https://github.com/duckpage/famulus-odoo) | Odoo client, the `odoo.mjs` tool and the `odoo-formatting` skill for the agent, sender lookup in Odoo |
+| [`@duckpage/famulus-chat`](https://github.com/duckpage/famulus-chat) | chat with the owner on Telegram or Nextcloud Talk: notifications, commands, cloud consultations |
+
+A module stays off until its config section is filled in. To write your own, see [Writing a module](modules.md).
+
+## Status
+
+Version 0.1: the email assistant runs in production at DuckPage. Known gaps, tracked as issues: the Web UI and some
+code comments are still partly in Italian; the *Actions* page of the Web UI still assumes one kind of business system;
+the knowledge base; automated tests; the packages are not on npm yet. Each module lists its own gaps.

@@ -1,0 +1,3 @@
+# Shared network for the agents, Malleus, Postgres and the services the modules use.
+[Network]
+NetworkName=famulus

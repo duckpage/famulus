@@ -1,0 +1,12 @@
+node_modules/
+dist/
+config/config.yaml
+.env
+*.log
+data/
+projects/
+# generated at startup from branding.yaml
+piweb-plugins/branding/branding.js
+.vscode/
+.idea/
+.DS_Store
