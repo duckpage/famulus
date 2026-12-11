@@ -12,7 +12,6 @@ import { chatRoutes } from './chat/chat.routes';
 import { statusRoutes } from './status/status.routes';
 import { monitoringRoutes } from './monitoring/monitoring.routes';
 import { kbRoutes } from './kb/kb.routes';
-import { actionsRoutes } from './actions/actions.routes';
 import { skillsRoutes } from './skills/skills.routes';
 import { configRoutes } from './config/config.routes';
 import { consultRoutes } from './consult/consult.routes';
@@ -196,9 +195,6 @@ export async function createWebUiServer(options: WebUiOptions = {}): Promise<Web
   await app.register(monitoringRoutes, { monitoraggioUrl });
   await app.register(kbRoutes, {
     kb: () => agent?.modules?.get('kb') || null,
-  });
-  await app.register(actionsRoutes, {
-    db: () => agent?.modules?.get('database') || null,
   });
   await app.register(skillsRoutes);
   await app.register(configRoutes, { configPath: options.configPath });

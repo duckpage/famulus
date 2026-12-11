@@ -31,7 +31,6 @@
         </a>
         <ul class="dropdown-menu dropdown-menu-end">
           <li><a class="dropdown-item {% if active == 'kb' %}active{% endif %}" href="/kb"><i class="bi bi-folder2-open me-2"></i>Documenti</a></li>
-          <li><a class="dropdown-item {% if active == 'actions' %}active{% endif %}" href="/actions"><i class="bi bi-lightning-charge me-2"></i>Azioni</a></li>
           <li><a class="dropdown-item {% if active == 'skills' %}active{% endif %}" href="/skills"><i class="bi bi-magic me-2"></i>Skill</a></li>
           {% for item in nav_items %}
           <li><a class="dropdown-item {% if active == item.id %}active{% endif %}" href="{{ item.href }}"><i class="bi bi-{{ item.icon or 'puzzle' }} me-2"></i>{{ item.label }}</a></li>
